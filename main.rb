@@ -34,10 +34,17 @@ end
 
 pools = POOLS.key?(pool) ? [POOLS[pool]] : POOLS.values
 
+if ARGV.length >= 4
+  waitlist = ARGV[3].downcase == "y"
+else
+  puts "Include waitlist in the odds? y/n"
+  waitlist = $stdin.gets.chomp.downcase == "y"
+end
+
 start = Time.now.to_i
 
 begin
-  simulators = MonteCarlo.for_year(year, simulations).select { |mc| pools.include?(mc.name) }
+  simulators = MonteCarlo.for_year(year, simulations, waitlist).select { |mc| pools.include?(mc.name) }
 rescue StandardError => e
   puts e.message
   return

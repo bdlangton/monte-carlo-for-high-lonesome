@@ -7,17 +7,19 @@ class MonteCarlo
   attr_reader :averages
   attr_reader :odds
 
-  def self.for_year(year, simulations = 1000)
+  def self.for_year(year, simulations = 1000, waitlist = true)
     pools = JSON.parse(File.read("years/#{year.to_i}.json"))["pools"]
-    pools.map { |name, pool| new(name, pool, simulations) }
+    pools.map { |name, pool| new(name, pool, simulations, waitlist) }
   end
 
-  def initialize(name, pool, simulations = 1000)
+  def initialize(name, pool, simulations = 1000, waitlist = true)
     @name = name
     @simulations = simulations.to_i
+    @waitlist = !!waitlist
 
     @entrants = pool["entrants"]
     @total_picks = pool["total_picks"]
+    @total_picks += pool["waitlist"] || 0 if @waitlist
 
     @draw_pool = @entrants.flat_map { |ticket_count, num| [ticket_count] * num }
 
@@ -27,7 +29,7 @@ class MonteCarlo
 
   def run_simulations
     num_tickets = @entrants.sum { |ticket_count, num| tickets(ticket_count) * num }.round(2)
-    puts "\nRunning #{@simulations} simulations for #{@name}"
+    puts "\nRunning #{@simulations} simulations for #{@name} with waitlist#{@waitlist ? '' : ' not'} included"
     puts "\nEntrant Data: #{@draw_pool.size} entrants and #{num_tickets} tickets for #{@total_picks} spots"
 
     @simulations.times do

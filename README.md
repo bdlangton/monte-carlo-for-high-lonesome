@@ -17,7 +17,8 @@ ticket numbers end up changing.
 ## Running simulations
 
 You can run simulations by invoking `main.rb` and it'll prompt you for how many
-simulations to run and which pool (men or women) to simulate. Then it will
+simulations to run, which pool (men or women) to simulate, and whether to
+include the chance of landing on the waitlist in the odds. Then it will
 output the average number of people selected per category as well as the odds
 for each category.
 
@@ -26,17 +27,17 @@ ruby main.rb
 ```
 
 To skip the prompts you can provide some or all of the parameters: year,
-simulations, and pool (m/w, blank for both).
+simulations, pool (m/w, blank for both), and waitlist (y/n).
 
 ```
-ruby main.rb 2027 1000 w
+ruby main.rb 2027 1000 w y
 ```
 
 You could also start up `irb` and run it that way:
 
 ```
 load 'monte_carlo.rb'
-men, women = MonteCarlo.for_year(<year>, <num-of-simulations>)
+men, women = MonteCarlo.for_year(<year>, <num-of-simulations>, <include-waitlist-boolean>)
 women.run_simulations
 women.calculate_odds
 ```
