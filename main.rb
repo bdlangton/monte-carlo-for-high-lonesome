@@ -11,7 +11,7 @@ end
 
 current_year = Time.now.year
 year = current_year + 1 if year.zero? || year > current_year
-year = 2023 if year <= 2023
+year = 2027 if year <= 2027
 
 if ARGV.length >= 2
   simulations = ARGV[1].to_i
