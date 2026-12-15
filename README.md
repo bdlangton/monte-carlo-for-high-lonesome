@@ -1,8 +1,10 @@
 # Monte Carlo simulation for the High Lonesome 100
 
 Run simulations to calculate your odds of getting into the lottery. See my
-[Hardrock](https://github.com/bdlangton/monte-carlo-for-hardrock) and
-[Western States](https://github.com/bdlangton/monte-carlo-for-western-states) simulations.
+[Hardrock](https://github.com/bdlangton/monte-carlo-for-hardrock),
+[Western States](https://github.com/bdlangton/monte-carlo-for-western-states),
+[Bear](https://github.com/bdlangton/monte-carlo-for-bear) and
+[Crazy Mtn](https://github.com/bdlangton/monte-carlo-for-crazy-mtn) simulations.
 
 ## Running simulations
 
